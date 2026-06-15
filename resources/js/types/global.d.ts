@@ -1,4 +1,5 @@
-import type { Auth } from '@/types/auth';
+import type { Page, Router } from '@inertiajs/core';
+import type { createHeadManager } from '@inertiajs/core';
 
 // Extend ImportMeta interface for Vite...
 declare module 'vite/client' {
@@ -17,8 +18,6 @@ declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             name: string;
-            auth: Auth;
-            sidebarOpen: boolean;
             [key: string]: unknown;
         };
     }

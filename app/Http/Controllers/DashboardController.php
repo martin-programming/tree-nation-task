@@ -10,6 +10,9 @@ class DashboardController extends Controller
 {
     public function index(GetDashboardStats $stats): Response
     {
-        return Inertia::render('Welcome', $stats->handle());
+        return Inertia::render('Dashboard', [
+            ...$stats->handle(),
+            'visitsPerTree' => config('app.visits_per_tree'),
+        ]);
     }
 }

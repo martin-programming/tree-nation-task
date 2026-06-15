@@ -8,4 +8,5 @@ export type DashboardStats = {
     totalVisitsToday: number;
     totalTreesPlanted: number;
     totalCustomers: number;
+    visitsPerTree: number;
 };

@@ -9,9 +9,6 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Validation\Rules\Password;
-use Laravel\Fortify\Contracts\LogoutResponse;
-use Symfony\Component\HttpFoundation\Response;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,13 +17,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->singleton(LogoutResponse::class, fn () => new class implements LogoutResponse
-        {
-            public function toResponse($request): Response
-            {
-                return redirect()->route('dashboard');
-            }
-        });
+        //
     }
 
     /**
@@ -38,9 +29,6 @@ class AppServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
     }
 
-    /**
-     * Configure default behaviors for production-ready applications.
-     */
     private function configureRateLimiting(): void
     {
         RateLimiter::for('visits', fn (Request $request) => Limit::perMinute(60)->by($request->bearerToken() ?? $request->ip()));
@@ -52,16 +40,6 @@ class AppServiceProvider extends ServiceProvider
 
         DB::prohibitDestructiveCommands(
             app()->isProduction(),
-        );
-
-        Password::defaults(fn (): ?Password => app()->isProduction()
-            ? Password::min(12)
-                ->mixedCase()
-                ->letters()
-                ->numbers()
-                ->symbols()
-                ->uncompromised()
-            : null,
         );
     }
 }
